@@ -12,3 +12,5 @@ __pycache__/
 perf/*.csv.bak
 *.log.bak
 clean/
+*
+*.tsbuildinfo
