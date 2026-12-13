@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 from sqlalchemy import delete, select, text  # noqa: E402
 
+from app.config import settings  # noqa: E402
 from app.constants import (  # noqa: E402
     CHECKIN_ONLINE,
     IDENTITY_AUDIENCE,
@@ -122,7 +123,7 @@ def main() -> None:
     args = parser.parse_args()
 
     with SessionLocal() as session:
-        session.execute(text("SET search_path TO evt4567"))
+        session.execute(text('SET search_path TO "%s"' % settings.db_schema))
         existing = list(session.scalars(select(Event).where(Event.code.in_([DEMO_CODE, LOAD_CODE]))))
         purge(session, [e.id for e in existing])
         session.execute(delete(Person).where(Person.phone.like("1390000%") | Person.phone.like("1380000%")))
