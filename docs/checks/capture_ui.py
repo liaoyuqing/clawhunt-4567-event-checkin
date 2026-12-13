@@ -16,7 +16,9 @@ manifest = json.loads((ROOT / "docs" / "checks" / "seed.json").read_text(encodin
 demo = manifest["demo"]
 event = demo["event_code"]
 token = demo["samples"][0]["token"]
-base = os.environ.get("EVT05_BASE", "http://localhost:8105").rstrip("/")
+base = (os.environ.get("EVT05_BASE") or "").rstrip("/")
+if not base:
+    raise SystemExit("请先设置 EVT05_BASE，例如 EVT05_BASE=http://活动系统主机:8000")
 
 
 def shot(page, name):
